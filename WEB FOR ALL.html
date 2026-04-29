@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cirpi Foundation Directory</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --boy-color: #3b82f6;
+            --girl-color: #ec4899;
+            --bg: #c2c9cf;
+            --text: #1e293b;
+        }
+
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); padding: 20px; text-align: center; }
+        h1 { margin-bottom: 30px; color: var(--primary); }
+
+        /* Search Bar */
+        #searchBox { padding: 12px; width: 80%; max-width: 400px; border: 2px solid #ddd; border-radius: 25px; outline: none; margin-bottom: 40px; }
+        #searchBox:focus { border-color: var(--primary); }
+
+        /* Sections */
+        .container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-bottom: 50px; }
+        .section-title { width: 100%; margin-bottom: 20px; font-size: 1.5rem; text-decoration: underline; }
+
+        /* Card Styles */
+        .card { 
+            background: white; padding: 20px; border-radius: 15px; width: 150px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none; color: inherit; border-top: 5px solid transparent;
+        }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .boy-card { border-color: var(--boy-color); }
+        .girl-card { border-color: var(--girl-color); }
+        
+        .card h3 { margin: 0; font-size: 1rem; color: #333; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <h1>Cirpi Foundation Member Directory</h1>
+    <input type="text" id="searchBox" placeholder="Search for a name..." onkeyup="filterMembers()">
+
+    <h2 class="section-title" style="color: var(--boy-color);">The BOYS</h2>
+    <div id="boysContainer" class="container"></div>
+
+    <h2 class="section-title" style="color: var(--girl-color);">The GRLS</h2>
+    <div id="girlsContainer" class="container"></div>
+
+    <script>
+        // ADD YOUR DATA HERE
+        const members = [
+            { name: "JHONSON . A", gender: "boy", link: "https://johnson2k.github.io/portfolio/" },
+            { name: "BHARADHAN . k", gender: "boy", link: "https://bharadhansanjai-eng.github.io/Test/html"},
+            { name: "SUBRAMANI . k", gender: "boy", link: "https://subramanifazil-del.github.io/portfolio/proflie" },
+            { name: "NITHISH KUMAR. R", gender: "boy", link: "https://nithishkumar31.github.io/NithishKumar/Exaple.html" },
+            { name: "santhosh . K", gender: "boy", link: "https://santhosh2k26.github.io/santhosh/" },
+            { name: "SANJAY. V ", gender: "boy", link: "https://bharadhansanjai-eng.github.io/sanjai/sanjai.html" },
+            { name: "TAMIL SELVAN . B ", gender: "boy", link: "https://sullanbuddy.github.io/tamil/" },
+            { name: "SADHASIVAM . M", gender: "boy", link: "https://jaip89242-cpu.github.io/sadhasivam/sadha.html" },
+            { name: "ALAGAPPAN . D", gender: "boy", link: "https://alagappan-tech.github.io/Alagappan/introduction" },
+            { name: "ITHAYA KUMAR . A", gender: "boy", link: "https://nithishkumar31.github.io/ithaya/Example.html" },
+            { name: "GUNAAL . S", gender: "boy", link: "https://sullanbuddy.github.io/profile/profile.html" },
+            { name: "FAZIL . S", gender: "boy", link: "https://subramanifazil-del.github.io/fazil-profile/FAZIL" },
+            { name: "DHANUSH . M", gender: "boy", link: "https://lokesh16102008.github.io/dhanush2/Dhanus.html" },
+            { name: "LOKESH . A", gender: "boy", link: "https://lokesh16102008.github.io/a.lokesh01/Loki" },
+            { name: "MANOJ . K", gender: "boy", link: "https://sullanbuddy.github.io/gun/2ndmano.html" },
+            { name: "SANTHOSH . S", gender: "boy", link: "https://santhoshsanjeevan.my.canva.site/santhoshprofile" },
+            { name: "HARI HARA SUDHAN . P", gender: "boy", link: "https://hariharan474.github.io/Hariharan/hari.html" },
+            { name: "PRASANTH . M", gender: "boy", link: "https://alagappan-tech.github.io/Prasanth_proflie/proflie" },
+            { name: "JAI PRAKASH . J ", gender: "boy", link: "" },
+            { name: "KIRUSHANTHINI . V ", gender: "girl", link: "https://kirushanthiniv1-jpg.github.io/priya/" },
+            { name: "KAVITHA . R", gender: "girl", link: "https://kavix07.github.io/kavitha_commit/kavi.html" },
+            { name: "SWETHA . K", gender: "girl", link: "https://swxthx01.github.io/sweetha_commit/swetha.html" },
+            { name: "PRIYA DHARSHINI . S", gender: "girl", link: "https://thentamil.github.io/priyatharshini/project.html" },
+            { name: "EZHILINI . K", gender: "girl", link: "https://ezhilakal-legend.github.io/ezhil2009/new.html" },
+            { name: "LINCIYA . K", gender: "girl", link: "https://ezhilakal-legend.github.io/Linciyaa/Profile.html" },
+            { name: "VANISHA . R ", gender: "girl", link: "https://vanishamadhu197-pgh.github.io/vani/example.html" },
+            { name: "SHARMILA . A", gender: "girl", link: "https://shxrmilx.github.io/profile/" },
+            { name: "JEEVANA . S", gender: "girl", link: "https://kirushanthiniv1-jpg.github.io/priya_commit/" },
+            { name: "SHANUGA PRIYA . P", gender: "girl", link: "https://thentamil.github.io/priyatharshini/project.html" },
+             { name: "THEN TAMIL . R", gender: "girl", link: "https://thentamil.github.io/thean-proflie/then" },
+            // Add all 30 people here in this format:
+            // { name: "Name Here", gender: "boy" OR "girl", link: "URL_HERE" },
+        ];
+
+        function render() {
+            const boysCont = document.getElementById('boysContainer');
+            const girlsCont = document.getElementById('girlsContainer');
+            
+            boysCont.innerHTML = '';
+            girlsCont.innerHTML = '';
+
+            members.forEach(member => {
+                const card = document.createElement('a');
+                card.href = member.link;
+                card.className = `card ${member.gender}-card`;
+                card.innerHTML = `<h3>${member.name}</h3>`;
+                
+                if (member.gender === 'boy') boysCont.appendChild(card);
+                else girlsCont.appendChild(card);
+            });
+        }
+
+        function filterMembers() {
+            const query = document.getElementById('searchBox').value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+            
+            cards.forEach(card => {
+                const name = card.innerText.toLowerCase();
+                if (name.includes(query)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        render();
+    </script>
+</body>
+</html>
